@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 850" width="1500" height="850" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8730C"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D62828"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B2CBF"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B9348"/></marker>
+  </defs>
+  <style>
+    .blk { fill:#fff; stroke:#222; stroke-width:1.6; }
+    .new { fill:#FFF1E0; stroke:#E8730C; stroke-width:2.6; }
+    .mod { fill:#EEF4FF; stroke:#3A6EA5; stroke-width:2; }
+    .latch { fill:#e9e9e9; stroke:#222; stroke-width:1.6; }
+    .lbl { font-size:13px; fill:#111; text-anchor:middle; }
+    .sm  { font-size:11px; fill:#333; text-anchor:middle; }
+    .stg { font-size:15px; font-weight:bold; fill:#555; text-anchor:middle; }
+    .w   { stroke:#222; stroke-width:1.5; fill:none; marker-end:url(#ak); }
+    .fwd { stroke:#E8730C; stroke-width:2.4; fill:none; marker-end:url(#ao); }
+    .stl { stroke:#D62828; stroke-width:2; fill:none; stroke-dasharray:7 4; marker-end:url(#ar); }
+    .fls { stroke:#7B2CBF; stroke-width:2; fill:none; stroke-dasharray:3 4; marker-end:url(#ap); }
+    .wb  { stroke:#2B9348; stroke-width:2.2; fill:none; marker-end:url(#ag); }
+    .wt  { font-size:11px; }
+  </style>
+
+  <rect x="0" y="0" width="1500" height="850" fill="#ffffff"/>
+  <text x="750" y="30" style="font-size:20px;font-weight:bold;text-anchor:middle">MIPS 5-Stage Pipeline with Hazard Handling</text>
+
+  <!-- stage labels -->
+  <text x="140" y="70" class="stg">IF</text>
+  <text x="430" y="70" class="stg">ID</text>
+  <text x="810" y="70" class="stg">EX</text>
+  <text x="1130" y="70" class="stg">MEM</text>
+  <text x="1360" y="70" class="stg">WB</text>
+
+  <!-- latches -->
+  <rect x="250" y="90" width="22" height="560" class="mod"/><text x="261" y="85" class="sm">IF/ID</text>
+  <rect x="600" y="90" width="22" height="560" class="mod"/><text x="611" y="85" class="sm">ID/EX</text>
+  <rect x="1010" y="90" width="22" height="560" class="mod"/><text x="1021" y="85" class="sm">EX/MEM</text>
+  <rect x="1250" y="90" width="22" height="560" class="latch"/><text x="1261" y="85" class="sm">MEM/WB</text>
+
+  <!-- ===== IF ===== -->
+  <rect x="30" y="250" width="40" height="80" rx="18" class="blk"/><text x="50" y="294" class="sm">MUX</text>
+  <rect x="95" y="255" width="60" height="70" class="mod"/><text x="125" y="285" class="lbl">PC</text><text x="125" y="302" class="sm">+write en</text>
+  <rect x="175" y="150" width="55" height="50" class="blk"/><text x="202" y="180" class="lbl">+4</text>
+  <rect x="120" y="390" width="105" height="90" class="blk"/><text x="172" y="430" class="lbl">Instr</text><text x="172" y="448" class="lbl">Memory</text>
+  <path d="M70,290 L95,290" class="w"/>
+  <path d="M155,290 L165,290 L165,175 L175,175" class="w"/>
+  <path d="M125,325 L125,390" class="w"/>
+  <path d="M230,175 L250,175" class="w"/>
+  <path d="M240,175 L240,235 L15,235 L15,270 L30,270" class="w"/>
+  <path d="M225,435 L250,435" class="w"/>
+
+  <!-- ===== ID ===== -->
+  <rect x="300" y="105" width="150" height="62" class="new"/><text x="375" y="130" class="lbl">Hazard Detection</text><text x="375" y="148" class="lbl">Unit (load-use)</text>
+  <rect x="475" y="105" width="100" height="55" class="blk"/><text x="525" y="137" class="lbl">Control</text>
+  <rect x="320" y="240" width="160" height="160" class="mod"/>
+  <text x="400" y="290" class="lbl">Register File</text>
+  <text x="400" y="315" class="sm">write-first bypass</text>
+  <text x="400" y="332" class="sm">(same-cycle WB → read)</text>
+  <rect x="355" y="460" width="95" height="45" class="blk"/><text x="402" y="487" class="lbl">Sign Ext</text>
+  <path d="M272,435 L290,435 L290,300 L320,300" class="w"/>
+  <path d="M290,435 L290,482 L355,482" class="w"/>
+  <path d="M290,300 L290,140 L300,140" class="w"/>
+  <path d="M290,215 L525,215 L525,160" class="w"/>
+  <path d="M480,280 L600,280" class="w"/>
+  <path d="M480,350 L600,350" class="w"/>
+  <path d="M450,482 L600,482" class="w"/>
+  <path d="M525,105 L525,98 L600,98" class="w"/>
+  <text x="540" y="560" class="sm">rs, rt, rd</text>
+  <path d="M290,482 L290,570 L600,570" class="w"/>
+
+  <!-- ===== EX ===== -->
+  <rect x="650" y="235" width="48" height="70" rx="18" class="new"/><text x="674" y="268" class="sm">FWD</text><text x="674" y="282" class="sm">MUX A</text>
+  <rect x="650" y="325" width="48" height="70" rx="18" class="new"/><text x="674" y="358" class="sm">FWD</text><text x="674" y="372" class="sm">MUX B</text>
+  <rect x="730" y="345" width="42" height="70" rx="17" class="blk"/><text x="751" y="378" class="sm">ALU</text><text x="751" y="391" class="sm">Src</text>
+  <path d="M810,250 L880,285 L880,355 L810,390 L810,335 L826,320 L810,305 Z" class="blk"/><text x="855" y="325" class="lbl">ALU</text>
+  <rect x="800" y="440" width="95" height="45" class="blk"/><text x="847" y="460" class="sm">ALU</text><text x="847" y="474" class="sm">Control</text>
+  <rect x="790" y="110" width="110" height="55" class="mod"/><text x="845" y="133" class="lbl">Adder</text><text x="845" y="152" class="sm">NPC + (off&lt;&lt;2)</text>
+  <rect x="915" y="520" width="42" height="70" rx="17" class="blk"/><text x="936" y="551" class="sm">Reg</text><text x="936" y="564" class="sm">Dst</text>
+  <rect x="650" y="595" width="230" height="52" class="new"/><text x="765" y="617" class="lbl">Forwarding Unit</text><text x="765" y="636" class="sm">rs, rt vs EX/MEM rd and MEM/WB rd</text>
+
+  <path d="M622,280 L650,280" class="w"/>
+  <path d="M622,350 L650,350" class="w"/>
+  <path d="M698,270 L810,270" class="w"/>
+  <path d="M698,360 L730,360" class="w"/>
+  <path d="M712,360 L712,520 L990,520 L990,330 L1010,330" class="w"/>
+  <text x="850" y="514" class="wt" text-anchor="middle">store data (forwarded rt)</text>
+  <path d="M622,482 L720,482 L720,400 L730,400" class="w"/>
+  <path d="M772,380 L810,380" class="w"/>
+  <path d="M720,482 L760,482 L760,137 L790,137" class="w"/>
+  <path d="M900,137 L1010,137" class="w"/>
+  <path d="M880,320 L1010,320" class="w"/>
+  <path d="M880,295 L1010,295" class="w"/>
+  <text x="950" y="290" class="wt" text-anchor="middle">zero</text>
+  <path d="M847,440 L847,375" class="w"/>
+  <path d="M622,570 L905,570 L915,570" class="w"/>
+  <path d="M957,555 L1010,555" class="w"/>
+  <path d="M622,98 L1010,98" class="w"/>
+  <!-- forwarding unit selects -->
+  <path d="M680,600 L680,397" class="fwd"/>
+  <path d="M700,600 L700,580 L640,580 L640,250 L650,250" class="fwd"/>
+
+  <!-- ===== MEM ===== -->
+  <path d="M1065,120 L1095,120 A22,22 0 0 1 1095,164 L1065,164 Z" class="blk"/><text x="1088" y="146" class="sm">AND</text>
+  <rect x="1080" y="270" width="125" height="120" class="blk"/><text x="1142" y="322" class="lbl">Data</text><text x="1142" y="340" class="lbl">Memory</text>
+  <path d="M1032,98 L1050,98 L1050,130 L1065,130" class="w"/>
+  <path d="M1032,295 L1045,295 L1045,154 L1065,154" class="w"/>
+  <path d="M1032,320 L1080,320" class="w"/>
+  <path d="M1032,330 L1060,330 L1060,360 L1080,360" class="w"/>
+  <path d="M1205,330 L1250,330" class="w"/>
+  <path d="M1060,320 L1060,250 L1250,250" class="w"/>
+  <path d="M1032,555 L1250,555" class="w"/>
+
+  <!-- ===== WB ===== -->
+  <rect x="1310" y="255" width="45" height="100" rx="18" class="blk"/><text x="1332" y="300" class="sm">WB</text><text x="1332" y="314" class="sm">MUX</text>
+  <path d="M1272,265 L1310,265" class="w"/>
+  <path d="M1272,330 L1310,330" class="w"/>
+
+  <!-- ===== Forwarding data paths (orange) ===== -->
+  <path d="M1040,320 L1040,680 L630,680 L630,375 L650,375" class="fwd"/>
+  <path d="M630,680 L630,290 L650,290" class="fwd"/>
+  <text x="840" y="696" class="wt" fill="#E8730C" text-anchor="middle" font-weight="bold">EX/MEM ALU result → forward (1 instr back)</text>
+
+  <path d="M1355,305 L1400,305 L1400,720 L640,720 L640,395" class="fwd"/>
+  <text x="1000" y="736" class="wt" fill="#E8730C" text-anchor="middle" font-weight="bold">MEM/WB write data → forward (2 instr back)</text>
+
+  <!-- ===== Writeback to register file (green) ===== -->
+  <path d="M1400,720 L1400,775 L305,775 L305,380 L320,380" class="wb"/>
+  <path d="M1272,555 L1290,555 L1290,755 L312,755 L312,360 L320,360" class="wb"/>
+  <text x="800" y="770" class="wt" fill="#2B9348" text-anchor="middle" font-weight="bold">Write Data / Write Reg / RegWrite → Register File</text>
+
+  <!-- ===== Branch: PCSrc + target back to fetch (black) ===== -->
+  <path d="M1110,142 L1135,142 L1135,52 L20,52 L20,315 L30,315" class="w"/>
+  <path d="M1032,137 L1040,137 L1040,62 L35,62 L35,250" class="w"/>
+  <text x="600" y="47" class="wt" text-anchor="middle">PCSrc = Branch AND Zero (mux select + FLUSH)</text>
+  <text x="600" y="76" class="wt" text-anchor="middle">branch target</text>
+
+  <!-- ===== Flush (purple dotted) ===== -->
+  <path d="M1135,142 L1160,142 L1160,665 L1021,665 L1021,652" class="fls"/>
+  <path d="M1160,665 L1160,668 L611,668 L611,652" class="fls"/>
+  <path d="M611,668 L261,668 L261,652" class="fls"/>
+
+  <!-- ===== Stall (red dashed) ===== -->
+  <path d="M300,125 L125,125 L125,255" class="stl"/>
+  <path d="M261,125 L261,90" class="stl"/>
+  <path d="M450,150 L588,150 L588,190 L600,190" class="stl"/>
+  <text x="200" y="118" class="wt" fill="#D62828" text-anchor="middle" font-weight="bold">stall: hold PC + IF/ID</text>
+  <text x="530" y="185" class="wt" fill="#D62828" text-anchor="middle">bubble → ID/EX</text>
+
+  <!-- ===== Legend ===== -->
+  <g transform="translate(40,815)">
+    <rect x="0" y="-12" width="22" height="16" class="new"/><text x="30" y="1" style="font-size:12px">New block</text>
+    <rect x="120" y="-12" width="22" height="16" class="mod"/><text x="150" y="1" style="font-size:12px">Modified block</text>
+    <line x1="270" y1="-4" x2="310" y2="-4" stroke="#E8730C" stroke-width="2.4"/><text x="318" y="1" style="font-size:12px">Forwarding path</text>
+    <line x1="440" y1="-4" x2="480" y2="-4" stroke="#D62828" stroke-width="2" stroke-dasharray="7 4"/><text x="488" y="1" style="font-size:12px">Stall (load-use)</text>
+    <line x1="610" y1="-4" x2="650" y2="-4" stroke="#7B2CBF" stroke-width="2" stroke-dasharray="3 4"/><text x="658" y="1" style="font-size:12px">Flush (taken branch)</text>
+    <line x1="800" y1="-4" x2="840" y2="-4" stroke="#2B9348" stroke-width="2.2"/><text x="848" y="1" style="font-size:12px">Writeback</text>
+  </g>
+</svg>
