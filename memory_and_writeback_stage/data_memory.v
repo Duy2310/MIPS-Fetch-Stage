@@ -23,7 +23,7 @@ module data_memory (
             DMEM[i] = i;
 
         // Load DMEM[0-5] from data.txt
-        $readmemb("C:/Users/tayle/path/to/data.txt", DMEM, 0, 5);
+        $readmemb("data.txt", DMEM, 0, 5);
 
         $display("From Data Memory (data.txt):");
         for (i = 0; i < 6; i = i + 1)
